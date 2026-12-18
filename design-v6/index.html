@@ -197,6 +197,33 @@ body.locked { overflow: hidden; }
   .rise { opacity: 1; transform: none; transition: none; }
 }
 </style>
+<!-- Etiqueta MA Webs -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@800&display=swap">
+<style>
+.mwtag{--rosa:#d63985;--branco:#fcffff;--curva:cubic-bezier(.7,0,.2,1);--saida:cubic-bezier(.2,.7,.2,1);position:relative;display:inline-flex;align-items:center;gap:14px;padding:12px 18px;border-radius:4px;background:var(--rosa);color:var(--branco);text-decoration:none;text-transform:none;font-style:normal;text-align:left;line-height:1;transform:rotate(-1.5deg);transition:transform .35s var(--saida),box-shadow .35s}
+.mwtag::before{content:"";position:absolute;inset:4px;border:1px dashed rgba(252,255,255,.6);border-radius:2px;pointer-events:none}
+.mwtag:hover{transform:rotate(0) translateY(-2px);box-shadow:0 10px 24px -12px rgba(214,57,133,.6)}
+.mwtag:focus-visible{outline:2px solid #111;outline-offset:4px}
+.mwtag__ma{flex:none;display:block;height:26px;width:auto;overflow:visible}
+.mwtag__fundo{fill:var(--branco);transform-box:fill-box;transform-origin:0 50%}
+.mwtag__letras{fill:var(--rosa);transform-box:fill-box}
+.mwtag__slogan{font:800 15px/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.035em;white-space:nowrap}
+.mwtag__slogan>span{display:inline-block;white-space:pre}
+.mwtag__mostra b{position:relative;display:inline-block;isolation:isolate;padding:0 .14em;margin-left:.04em;color:var(--rosa);font-weight:800}
+.mwtag__mostra b::before{content:"";position:absolute;inset:-.04em 0 -.06em;z-index:-1;background:var(--branco);transform:skewX(-14deg);transform-origin:0 50%}
+@media (prefers-reduced-motion:no-preference){
+.mwtag{transition:opacity .5s var(--saida),transform .5s var(--saida),box-shadow .35s}
+.mwtag:not(.on){opacity:0;transform:rotate(-1.5deg) translateY(14px)}
+.mwtag:not(.on) .mwtag__fundo{transform:scaleX(0)}
+.mwtag:not(.on) .mwtag__letras{transform:translateY(120%)}
+.mwtag:not(.on) .mwtag__slogan>span{opacity:0;transform:translateY(55%)}
+.mwtag:not(.on) .mwtag__mostra b::before{transform:skewX(-14deg) scaleX(0)}
+.mwtag.on .mwtag__fundo{transition:transform .7s var(--curva) .15s}
+.mwtag.on .mwtag__letras{transition:transform .7s var(--saida) .4s}
+.mwtag.on .mwtag__slogan>span{transition:opacity .5s var(--saida) calc(.6s + var(--i)*80ms),transform .5s var(--saida) calc(.6s + var(--i)*80ms)}
+.mwtag.on .mwtag__mostra b::before{transition:transform .6s var(--curva) 1.25s}}
+@media (max-width:480px){.mwtag{gap:11px;padding:11px 14px}.mwtag__ma{height:22px}.mwtag__slogan{font-size:13px}}
+</style>
 </head>
 <body>
 
@@ -399,7 +426,14 @@ body.locked { overflow: hidden; }
 
 <footer class="foot cap">
   <span>© 2026 Miguel Castro e Silva</span>
-  <span class="etiqueta-mawebs"><span class="etiqueta-mawebs__nome">MA WEBS</span><span class="etiqueta-mawebs__local">FEITO À MÃO EM MAFRA</span></span>
+  <a class="mwtag" href="https://mawebs.com" target="_blank" rel="noopener" aria-label="Site feito pela MA Webs">
+  <svg class="mwtag__ma" viewBox="-156 -744 2018 960" aria-hidden="true">
+    <defs><clipPath id="mwtag-corte"><path d="M-90.0 150.0H1589.45703125L1795.7369384765625 -677.34375H116.27996826171875Z"/></clipPath></defs>
+    <path class="mwtag__fundo" d="M-90.0 150.0H1589.45703125L1795.7369384765625 -677.34375H116.27996826171875Z"/>
+    <g clip-path="url(#mwtag-corte)"><path class="mwtag__letras" d="M167.7618408203125 0.0H338.8333740234375V-252.8512420654297Q338.8333740234375 -298.18499755859375 347.985107421875 -334.7337341308594Q357.1368408203125 -371.282470703125 376.69818115234375 -392.59202575683594Q396.259521484375 -413.9015808105469 427.0875244140625 -413.9015808105469Q451.7065124511719 -413.9015808105469 464.64292907714844 -400.9289855957031Q477.579345703125 -387.9563903808594 482.25115966796875 -366.99951171875Q486.9229736328125 -346.0426330566406 486.9229736328125 -322.22943115234375V0.0H657.9944458007812V-253.23504638671875Q657.9944458007812 -298.08050537109375 667.0939331054688 -334.4373474121094Q676.1934204101562 -370.794189453125 695.7025451660156 -392.34788513183594Q715.211669921875 -413.9015808105469 746.0396728515625 -413.9015808105469Q771.1469116210938 -413.9015808105469 783.9436645507812 -400.7370910644531Q796.7404174804688 -387.5726013183594 801.4122314453125 -366.8076171875Q806.0840454101562 -346.0426330566406 806.0840454101562 -322.22943115234375V0.0H977.1555786132812V-317.4470520019531Q977.1555786132812 -426.5126647949219 935.0769958496094 -483.55516052246094Q892.9984130859375 -540.59765625 811.5579223632812 -540.59765625Q763.1517944335938 -540.59765625 718.0199279785156 -516.6045989990234Q672.8880615234375 -492.6115417480469 641.461181640625 -435.4444274902344Q623.1858520507812 -487.30670166015625 585.5188598632812 -513.9521789550781Q547.8518676757812 -540.59765625 491.76788330078125 -540.59765625Q438.8265380859375 -540.59765625 398.9281463623047 -516.6045989990234Q359.0297546386719 -492.6115417480469 333.9505615234375 -444.6875915527344V-527.34375H167.7618408203125ZM1228.17236328125 12.870132446289062Q1279.4459228515625 12.870132446289062 1313.7139892578125 -1.6225872039794922Q1347.9820556640625 -16.115306854248047 1369.0997314453125 -38.64759063720703Q1384.8892822265625 -55.494850158691406 1395.238525390625 -73.65802764892578Q1403.376220703125 -48.61423110961914 1420.5018310546875 -31.881988525390625Q1453.13330078125 0.0 1519.3427734375 0.0H1595.7679443359375V-122.090576171875H1574.42626953125Q1559.28955078125 -122.090576171875 1554.65087890625 -127.461669921875Q1550.01220703125 -132.832763671875 1550.01220703125 -149.329833984375V-303.69879150390625Q1550.01220703125 -394.91302490234375 1522.3338623046875 -446.65577697753906Q1494.655517578125 -498.3985290527344 1443.0503540039062 -519.8819122314453Q1391.4451904296875 -541.3652954101562 1319.420654296875 -541.3652954101562Q1237.45166015625 -541.3652954101562 1183.0404663085938 -520.3691864013672Q1128.6292724609375 -499.3730773925781 1098.4421997070312 -463.69337463378906Q1068.255126953125 -428.013671875 1058.8712158203125 -383.6142272949219L1229.450439453125 -356.0936584472656Q1235.6253662109375 -393.791748046875 1254.5768432617188 -413.24961853027344Q1273.5283203125 -432.7074890136719 1310.107177734375 -432.7074890136719Q1347.80126953125 -432.7074890136719 1364.1727294921875 -410.66957092285156Q1380.544189453125 -388.63165283203125 1380.544189453125 -340.8906555175781V-325.0928649902344H1320.63232421875Q1233.16162109375 -325.0928649902344 1169.2470092773438 -305.7203674316406Q1105.3323974609375 -286.3478698730469 1070.400146484375 -246.8844985961914Q1035.4678955078125 -207.42112731933594 1035.4678955078125 -147.0088348388672Q1035.4678955078125 -91.06141662597656 1062.9884643554688 -55.7132682800293Q1090.509033203125 -20.36511993408203 1134.5086669921875 -3.7474937438964844Q1178.50830078125 12.870132446289062 1228.17236328125 12.870132446289062ZM1279.3494873046875 -98.85800170898438Q1250.6474609375 -98.85800170898438 1235.8623657226562 -108.90192031860352Q1221.0772705078125 -118.94583892822266 1215.795654296875 -132.63276290893555Q1210.5140380859375 -146.31968688964844 1210.5140380859375 -157.02163696289062Q1210.5140380859375 -173.4805145263672 1220.5740356445312 -190.95111083984375Q1230.634033203125 -208.4217071533203 1256.4736938476562 -220.71411895751953Q1282.3133544921875 -233.00653076171875 1329.2164306640625 -233.00653076171875H1382.183837890625V-218.6333465576172Q1382.183837890625 -180.59373474121094 1369.5789794921875 -153.7965850830078Q1356.97412109375 -126.99943542480469 1334.0118408203125 -112.92871856689453Q1311.049560546875 -98.85800170898438 1279.3494873046875 -98.85800170898438Z"/></g>
+  </svg>
+  <span class="mwtag__slogan"><span style="--i:0">Não </span><span style="--i:1">digas </span><span style="--i:2">que </span><span style="--i:3">és </span><span style="--i:4">bom. </span><span class="mwtag__mostra" style="--i:5"><b>Mostra.</b></span></span>
+</a>
   <span>Fotografias © Miguel Castro e Silva</span>
 </footer>
 
@@ -464,6 +498,15 @@ body.locked { overflow: hidden; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.rise').forEach(function (el) { io.observe(el); });
   } else { document.querySelectorAll('.rise').forEach(function (el) { el.classList.add('in'); }); }
+</script>
+<script>
+(function () {
+  document.querySelectorAll('.mwtag:not(.on)').forEach(function (el) {
+    if (!('IntersectionObserver' in window)) { el.classList.add('on'); return; }
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { el.classList.add('on'); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(el);
+  });
+})();
 </script>
 </body>
 </html>
